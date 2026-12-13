@@ -1,15 +1,15 @@
 Summary:	VMMouse protocol for VMware virtual machines
 Summary(pl.UTF-8):	Sterownik protokołu VMMouse dla maszyn wirtualnych VMware
 Name:		xorg-driver-input-vmmouse
-Version:	13.2.0
+Version:	13.2.1
 Release:	1
 License:	MIT
 Group:		X11/Applications
 Source0:	https://xorg.freedesktop.org/releases/individual/driver/xf86-input-vmmouse-%{version}.tar.xz
-# Source0-md5:	3b8650d4cd3ecc00c2a00eae666513a9
+# Source0-md5:	1d81ec3d370ab406d5c56d3f5d4fdbca
 URL:		https://xorg.freedesktop.org/
 BuildRequires:	autoconf >= 2.60
-BuildRequires:	automake
+BuildRequires:	automake >= 1:1.11
 BuildRequires:	libtool
 BuildRequires:	pkgconfig >= 1:0.19
 BuildRequires:	rpmbuild(macros) >= 1.389
@@ -21,7 +21,7 @@ BuildRequires:	xorg-util-util-macros >= 1.8
 BuildRequires:	xorg-xserver-server-devel >= 1.6.0
 BuildRequires:	xz
 %{?requires_xorg_xserver_xinput}
-Requires:	xorg-xserver-server >= 1.6.0
+Requires:	xorg-xserver-server%{?_isa} >= 1.6.0
 ExclusiveArch:	%{ix86} %{x8664} x32
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -68,7 +68,7 @@ rm -rf $RPM_BUILD_ROOT
 %defattr(644,root,root,755)
 %doc COPYING ChangeLog README
 %attr(755,root,root) %{_bindir}/vmmouse_detect
-%attr(755,root,root) %{_libdir}/xorg/modules/input/vmmouse_drv.so
+%{_libdir}/xorg/modules/input/vmmouse_drv.so
 %{_datadir}/X11/xorg.conf.d/50-vmmouse.conf
 /lib/udev/rules.d/69-xorg-vmmouse.rules
 %{_mandir}/man1/vmmouse_detect.1*
